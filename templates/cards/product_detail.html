@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ card.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    
+    <div class="row">
+        <div class="col-md-6">
+            
+            <div class="product-image-container">
+                {% if card.image %}
+                    <img src="{{ card.image.url }}" class="product-detail-img" alt="{{ card.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/400x300?text=No+Image" class="product-detail-img" alt="No Image">
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h1 class="mb-4">{{ card.name }}</h1>
+            <h3>Type: {{ card.card_type }}</h3>
+            <h3>Price: ${{ card.price }}</h3>
+            <p>{{ card.description|default:"No description available." }}</p>
+            <a href="{% url 'shop' %}" class="btn btn-secondary mt-3">Back to Shop</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

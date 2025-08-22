@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">Shop</h1>
+
+    <div class="row">
+        {% for card in cards %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                {% if card.image %}
+                <img src="{{ card.image.url }}" class="card-img-top" alt="{{ card.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top" alt="No image">
+                {% endif %}
+                
+                <div class="card-body">
+                    <h5 class="card-title">{{ card.name }}</h5>
+                    <p class="card-text text-muted">{{ card.card_type }}</p>
+                    <p class="card-text fw-bold">${{ card.price }}</p>
+                    <!-- Link to product detail page -->
+                    <a href="{% url 'product_detail' card.id %}" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No cards available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+.carousel-inner img {
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card {
+    width: 350px;        /* same as image width */
+    margin: 10px;        /* space between cards */
+}
+
+.card img {
+    width: 100%;         /* fill card width */
+    height: 350px;       /* fixed height */
+    object-fit: cover;   /* crop & fill without stretching */
+    display: block;      /* remove inline gaps */
+}
+
+
+.product-detail-img {
+    width: 400px;       /* adjust width as needed */
+    height: 400px;      /* adjust height as needed */
+    object-fit: cover;  /* crop to fill without stretching */
+    display: block;
+    margin: 0 auto;     /* center the image */
+}
